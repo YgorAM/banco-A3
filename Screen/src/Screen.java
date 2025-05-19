@@ -1,7 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 import java.io.File;
@@ -29,7 +28,7 @@ public class Screen extends JFrame {
 //        panel.setLayout(null);
 
         // Imagem pequena centralizada
-        JLabel imageLabel = loadImagem("C:\\Users\\ygord\\OneDrive\\Documentos\\ProjetoJava\\bankTestes\\Screen\\src\\banco.png", 35, 35);
+        JLabel imageLabel = loadImagem("C:\\Users\\ygord\\OneDrive\\Documentos\\ProjetoJava\\banco-A3\\Screen\\src\\banco.png", 35, 35);
 //        imageLabel.setBounds(750,20,60,60);
         if (imageLabel != null) {
             imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
