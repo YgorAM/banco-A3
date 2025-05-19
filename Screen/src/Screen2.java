@@ -33,7 +33,7 @@ public class Screen2 extends JFrame {
 
 
         // Campo nome
-        JTextField nome = new JTextField();
+        GhostText nome = new GhostText("Digite seu nome completo");
         nome.setPreferredSize(new Dimension(220, 40));
         nome.setMaximumSize(new Dimension(220, 40));
         nome.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -41,15 +41,15 @@ public class Screen2 extends JFrame {
         nome.setBackground(Color.decode("#E0BBE4"));
 
         //campo data
-        JTextField idade = new JTextField();
+        GhostText idade = new GhostText("Ano/Mes/Dia");
         idade.setPreferredSize(new Dimension(220, 40));
         idade.setMaximumSize(new Dimension(220, 40));
         idade.setAlignmentX(Component.CENTER_ALIGNMENT);
-        idade.setBorder(BorderFactory.createTitledBorder("Data de Nascimeto"));
+        idade.setBorder(BorderFactory.createTitledBorder("Data de Nascimento"));
         idade.setBackground(Color.decode("#E0BBE4"));
 
         //campo CPF
-        JTextField cpf = new JTextField();
+        GhostText cpf = new GhostText("Digite seu CPF com pontos");
         cpf.setPreferredSize(new Dimension(220, 40));
         cpf.setMaximumSize(new Dimension(220, 40));
         cpf.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -57,12 +57,13 @@ public class Screen2 extends JFrame {
         cpf.setBackground(Color.decode("#E0BBE4"));
 
         //campo email
-        JTextField email = new JTextField();
+        GhostText email = new GhostText("seuemail@gmail.com");
         email.setPreferredSize(new Dimension(220, 40));
         email.setMaximumSize(new Dimension(220, 40));
         email.setAlignmentX(Component.CENTER_ALIGNMENT);
         email.setBorder(BorderFactory.createTitledBorder("E-mail"));
         email.setBackground(Color.decode("#E0BBE4"));
+
 
         // Campo senha
         JPasswordField senha = new JPasswordField();
