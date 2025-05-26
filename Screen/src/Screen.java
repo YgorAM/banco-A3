@@ -12,7 +12,6 @@ import java.sql.SQLException;
 
 public class Screen extends JFrame {
 
-
     public Screen() {
         setTitle("Login");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -25,11 +24,12 @@ public class Screen extends JFrame {
         panel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
         panel.setBackground(Color.decode("#E6CCFF"));
         panel.setBounds(50, 100, 50, 100);
-//        panel.setLayout(null);
+        // panel.setLayout(null);
 
         // Imagem pequena centralizada
-        JLabel imageLabel = loadImagem("C:\\Users\\ygord\\OneDrive\\Documentos\\ProjetoJava\\banco-A3\\Screen\\src\\banco.png", 35, 35);
-//        imageLabel.setBounds(750,20,60,60);
+        JLabel imageLabel = loadImagem(
+                "C:\\Users\\ygord\\OneDrive\\Documentos\\ProjetoJava\\banco-A3\\Screen\\src\\banco.png", 35, 35);
+        // imageLabel.setBounds(750,20,60,60);
         if (imageLabel != null) {
             imageLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
             panel.add(imageLabel);
@@ -40,9 +40,8 @@ public class Screen extends JFrame {
         username.setPreferredSize(new Dimension(220, 40));
         username.setMaximumSize(new Dimension(220, 40));
         username.setAlignmentX(Component.CENTER_ALIGNMENT);
-        username.setBorder(BorderFactory.createTitledBorder("E-mail/CPF"));
+        username.setBorder(BorderFactory.createTitledBorder("CPF"));
         username.setBackground(Color.decode("#E0BBE4"));
-
 
         // Campo senha
         JPasswordField password = new JPasswordField();
@@ -52,13 +51,9 @@ public class Screen extends JFrame {
         password.setBorder(BorderFactory.createTitledBorder("Senha"));
         password.setBackground(Color.decode("#E0BBE4"));
 
-
         JCheckBox view = new JCheckBox("Mostrar senha");
         view.setAlignmentX(Component.CENTER_ALIGNMENT);
         view.setBackground(Color.decode("#E6CCFF"));
-
-
-
 
         // Botão login
         JButton loginButton = new JButton("Entrar");
@@ -66,11 +61,9 @@ public class Screen extends JFrame {
         loginButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         loginButton.setBounds(100, 100, 100, 100);
 
-        JButton registerButton = new JButton ("Registrar");
+        JButton registerButton = new JButton("Registrar");
         registerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         registerButton.setBounds(100, 150, 20, 20);
-
-
 
         panel.add(Box.createVerticalStrut(20));
         panel.add(username);
@@ -80,63 +73,63 @@ public class Screen extends JFrame {
 
         panel.add(view);
         panel.add(Box.createVerticalStrut(3));
-        //separar os botões
-        panel.add(Box.createRigidArea(new Dimension (0,10)));
+        // separar os botões
+        panel.add(Box.createRigidArea(new Dimension(0, 10)));
         panel.add(loginButton);
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
         panel.add(registerButton);
 
-
         add(panel, BorderLayout.CENTER);
         pack();
-        setLocationRelativeTo(null); //centraliza
+        setLocationRelativeTo(null); // centraliza
         setVisible(true);
-
 
         // Adicionando ação ao botão de registrar
         registerButton.addActionListener((ActionEvent e) -> {
-             new Screen2();
-              dispose();
-            }
-        );
+            new Screen2();
+            dispose();
+        });
 
         // Adicionando ação ao botão de login
         loginButton.addActionListener((ActionEvent e) -> {
-            String nomeCompleto = username.getText();
+            String cpfCompleto = username.getText();
             String senhaCompleta = new String(password.getPassword());
             try (Connection conn = Conexao.conectar()) {
-            String sql = "SELECT * FROM clientes WHERE nomeCompleto = ? AND senhaCompleta = ?";
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setString(1, nomeCompleto);
-            stmt.setString(2, senhaCompleta);
+                String sql = "SELECT * FROM clientes WHERE cpfCompleto = ? AND senhaCompleta = ?";
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                stmt.setString(1, cpfCompleto);
+                stmt.setString(2, senhaCompleta);
 
-            ResultSet rs = stmt.executeQuery();
-            if (rs.next()) {
-                JOptionPane.showMessageDialog(this, "Login bem-sucedido!");
-                //new TelaMenu(nomeCompleto);
-                dispose();
-                
-            } else {
-                JOptionPane.showMessageDialog(this, "Nome ou senha incorretos.");
-                new Screen();
+                ResultSet rs = stmt.executeQuery();
+                if (rs.next()) {
+                    Usuario usuario = new Usuario(cpfCompleto); // Pegue do banco de dados
+                    Sessao.login(usuario);
+
+                    JOptionPane.showMessageDialog(this, "Login bem-sucedido!");
+                    // Aqui você pode abrir a próxima tela
+                    new BancoGUI();
+                    dispose();
+
+                } else {
+                    JOptionPane.showMessageDialog(this, "Nome ou senha incorretos.");
+                    new Screen();
+                }
+            } catch (SQLException ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(this, "Erro ao conectar.");
             }
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Erro ao conectar.");
-        }
-    
-        
+
         });
 
         view.addActionListener(e -> {
-            if(view.isSelected()) {
-                password.setEchoChar((char)0);
+            if (view.isSelected()) {
+                password.setEchoChar((char) 0);
             } else {
                 password.setEchoChar('*');
             }
-                }
+        }
 
-                );
+        );
     }
 
     public static JLabel loadImagem(String path, int largura, int altura) {

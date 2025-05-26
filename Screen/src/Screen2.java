@@ -8,6 +8,7 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.Random;
 
 public class Screen2 extends JFrame {
     public Screen2() {
@@ -114,17 +115,20 @@ public class Screen2 extends JFrame {
             String cpfCompleto = cpf.getText();
             String emailCompleto = email.getText();
             String senhaCompleta = new String(senha.getPassword());
+            String numeroConta = "C" + (100000 + new Random().nextInt(900000));
+
 
         
 
         try (Connection conn = Conexao.conectar()) {
-            String sql = "INSERT INTO clientes (nomeCompleto, dataNascimento, cpfCompleto, emailCompleto, senhaCompleta) VALUES (?, ?, ?, ?, ?)";
+            String sql = "INSERT INTO clientes (nomeCompleto, dataNascimento, cpfCompleto, emailCompleto, senhaCompleta, numero_Conta) VALUES (?, ?, ?, ?, ?, ?)";
             PreparedStatement stmt = conn.prepareStatement(sql);
             stmt.setString(1, nomeCompleto);
             stmt.setString(2, dataNascimento);
             stmt.setString(3, cpfCompleto);
             stmt.setString(4, emailCompleto);
             stmt.setString(5, senhaCompleta);
+            stmt.setString(6, numeroConta);
             stmt.executeUpdate();
 
             JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso!");

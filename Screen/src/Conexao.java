@@ -1,3 +1,4 @@
+// classe de conexao para o banco de dados MySQL
 import java.sql.*;
 
 public class Conexao {
