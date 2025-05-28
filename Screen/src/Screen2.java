@@ -8,7 +8,11 @@ import java.io.IOException;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.Random;
+import java.awt.event.ActionListener;
+import java.util.Date;
 
 public class Screen2 extends JFrame {
     public Screen2() {
@@ -44,7 +48,7 @@ public class Screen2 extends JFrame {
         nome.setOpaque(true);
 
         //campo data
-        GhostText idade = new GhostText("Ano/Mes/Dia");
+        GhostText idade = new GhostText("DD/MM/YYYY - insira as barras");
         idade.setPreferredSize(new Dimension(220, 40));
         idade.setMaximumSize(new Dimension(220, 40));
         idade.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -53,8 +57,11 @@ public class Screen2 extends JFrame {
         idade.setForeground(Color.BLACK);
         idade.setOpaque(true);
 
+
+        
+
         //campo CPF
-        GhostText cpf = new GhostText("Digite seu CPF com pontos");
+        GhostText cpf = new GhostText("Digite seu CPF sem pontos ou traços");
         cpf.setPreferredSize(new Dimension(220, 40));
         cpf.setMaximumSize(new Dimension(220, 40));
         cpf.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -145,40 +152,49 @@ public class Screen2 extends JFrame {
         setLocationRelativeTo(null);
         setVisible(true);
         // Ação do botão cadastrar
-        registerButton.addActionListener((ActionEvent e) -> {
+         registerButton.addActionListener(new ActionListener() {
+        @Override
+        public void actionPerformed(ActionEvent e) {
             String nomeCompleto = nome.getText();
-            String dataNascimento = idade.getText();
+            String dataNascimentoBr = idade.getText();
             String cpfCompleto = cpf.getText();
             String emailCompleto = email.getText();
             String senhaCompleta = new String(senha.getPassword());
             String numeroConta = "C" + (100000 + new Random().nextInt(900000));
 
+            
+            try {
+                // Converter data
+                SimpleDateFormat formatoBr = new SimpleDateFormat("dd/MM/yyyy");
+                formatoBr.setLenient(false);
+                Date data = formatoBr.parse(dataNascimentoBr);
+                
+                SimpleDateFormat formatoSql = new SimpleDateFormat("yyyy-MM-dd");
+                String dataNascimentoSql = formatoSql.format(data);
+                // Verificar campos obrigatórios e fazer a conexão com o banco de dados
+                try (Connection conn = Conexao.conectar()) {
+                    String sql = "INSERT INTO clientes (nomeCompleto, dataNascimento, cpfCompleto, emailCompleto, senhaCompleta, numero_Conta) VALUES (?, ?, ?, ?, ?, ?)";
+                    PreparedStatement stmt = conn.prepareStatement(sql);
+                    stmt.setString(1, nomeCompleto);
+                    stmt.setString(2, dataNascimentoSql);
+                    stmt.setString(3, cpfCompleto);
+                    stmt.setString(4, emailCompleto);
+                    stmt.setString(5, senhaCompleta);
+                    stmt.setString(6, numeroConta);
+                    stmt.executeUpdate();
 
-        
-
-        try (Connection conn = Conexao.conectar()) {
-            String sql = "INSERT INTO clientes (nomeCompleto, dataNascimento, cpfCompleto, emailCompleto, senhaCompleta, numero_Conta) VALUES (?, ?, ?, ?, ?, ?)";
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setString(1, nomeCompleto);
-            stmt.setString(2, dataNascimento);
-            stmt.setString(3, cpfCompleto);
-            stmt.setString(4, emailCompleto);
-            stmt.setString(5, senhaCompleta);
-            stmt.setString(6, numeroConta);
-            stmt.executeUpdate();
-
-            JOptionPane.showMessageDialog(this, "Usuário cadastrado com sucesso!");
-            new Screen();
-            dispose();
-        } catch (SQLException ex) {
-            ex.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Erro ao cadastrar.");
+                    JOptionPane.showMessageDialog(Screen2.this, "Usuario cadastrado com sucesso");
+                    new Screen();
+                    dispose();
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                    JOptionPane.showMessageDialog(Screen2.this, "Erro ao cadastrar no banco de dados.");
+                }
+            } catch (ParseException ex) {
+                JOptionPane.showMessageDialog(Screen2.this, "Data invalida, Use o formato DD/MM/AAAA.", "Erro", JOptionPane.ERROR_MESSAGE);
+            }
         }
-    
-
-        
-
-        });
+    });
 
         // Ação do botão login
         // Adicionando ação ao botão de login
