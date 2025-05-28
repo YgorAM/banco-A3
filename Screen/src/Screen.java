@@ -22,7 +22,7 @@ public class Screen extends JFrame {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
-        panel.setBackground(Color.decode("#E6CCFF"));
+        panel.setBackground(Color.WHITE);
         panel.setBounds(50, 100, 50, 100);
         // panel.setLayout(null);
 
@@ -41,7 +41,8 @@ public class Screen extends JFrame {
         username.setMaximumSize(new Dimension(220, 40));
         username.setAlignmentX(Component.CENTER_ALIGNMENT);
         username.setBorder(BorderFactory.createTitledBorder("CPF"));
-        username.setBackground(Color.decode("#E0BBE4"));
+        username.setBackground(Color.WHITE);
+        username.setForeground(Color.BLACK);
 
         // Campo senha
         JPasswordField password = new JPasswordField();
@@ -49,21 +50,47 @@ public class Screen extends JFrame {
         password.setMaximumSize(new Dimension(220, 40));
         password.setAlignmentX(Component.CENTER_ALIGNMENT);
         password.setBorder(BorderFactory.createTitledBorder("Senha"));
-        password.setBackground(Color.decode("#E0BBE4"));
+        password.setBackground(Color.WHITE);
+        password.setForeground(Color.BLACK); 
 
         JCheckBox view = new JCheckBox("Mostrar senha");
         view.setAlignmentX(Component.CENTER_ALIGNMENT);
-        view.setBackground(Color.decode("#E6CCFF"));
+        view.setBackground(Color.WHITE); 
+        view.setForeground(Color.BLACK); 
 
         // Botão login
         JButton loginButton = new JButton("Entrar");
         loginButton.setMaximumSize(new Dimension(80, 40));
         loginButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         loginButton.setBounds(100, 100, 100, 100);
+        loginButton.setBackground(new Color(100, 160, 220)); // Azul claro
+        loginButton.setForeground(Color.BLACK); // Texto preto
+        loginButton.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
+
+        loginButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                loginButton.setBackground(new Color(120, 180, 240));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                loginButton.setBackground(new Color(100, 160, 220));
+            }
+        });
 
         JButton registerButton = new JButton("Registrar");
         registerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
         registerButton.setBounds(100, 150, 20, 20);
+        registerButton.setBackground(new Color(100, 160, 220)); // Azul claro
+        registerButton.setForeground(Color.BLACK); // Texto preto
+        registerButton.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
+
+        registerButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                registerButton.setBackground(new Color(120, 180, 240));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                registerButton.setBackground(new Color(100, 160, 220));
+            }
+        });
 
         panel.add(Box.createVerticalStrut(20));
         panel.add(username);
@@ -72,7 +99,7 @@ public class Screen extends JFrame {
         panel.add(Box.createVerticalStrut(15));
 
         panel.add(view);
-        panel.add(Box.createVerticalStrut(3));
+        panel.add(Box.createVerticalStrut(20));
         // separar os botões
         panel.add(Box.createRigidArea(new Dimension(0, 10)));
         panel.add(loginButton);

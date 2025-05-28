@@ -22,11 +22,11 @@ public class Screen2 extends JFrame {
         JPanel jPanel = new JPanel();
         jPanel.setLayout(new BoxLayout(jPanel, BoxLayout.Y_AXIS));
         jPanel.setBorder(BorderFactory.createEmptyBorder(50, 100, 50, 100));
-        jPanel.setBackground(Color.decode("#E6CCFF"));
+        jPanel.setBackground(Color.WHITE);
         jPanel.setBounds(50, 100, 50, 50);
 
         //imagem
-        JLabel image2 = loadImagem("C:\\\\Users\\\\ygord\\\\OneDrive\\\\Documentos\\\\ProjetoJava\\\\bankTestes\\\\Screen\\\\src\\\\subaru.jpg", 35, 35);
+        JLabel image2 = loadImagem("C:\\\\Users\\\\ygord\\\\OneDrive\\\\Documentos\\\\ProjetoJava\\\\bankTestes\\\\Screen\\\\src\\\\banco.png", 35, 35);
         if (image2 != null) {
             image2.setAlignmentX(Component.CENTER_ALIGNMENT);
             jPanel.add(image2);
@@ -39,7 +39,9 @@ public class Screen2 extends JFrame {
         nome.setMaximumSize(new Dimension(220, 40));
         nome.setAlignmentX(Component.CENTER_ALIGNMENT);
         nome.setBorder(BorderFactory.createTitledBorder("Nome completo"));
-        nome.setBackground(Color.decode("#E0BBE4"));
+        nome.setBackground(Color.WHITE);
+        nome.setForeground(Color.BLACK);
+        nome.setOpaque(true);
 
         //campo data
         GhostText idade = new GhostText("Ano/Mes/Dia");
@@ -47,7 +49,9 @@ public class Screen2 extends JFrame {
         idade.setMaximumSize(new Dimension(220, 40));
         idade.setAlignmentX(Component.CENTER_ALIGNMENT);
         idade.setBorder(BorderFactory.createTitledBorder("Data de Nascimento"));
-        idade.setBackground(Color.decode("#E0BBE4"));
+        idade.setBackground(Color.WHITE);
+        idade.setForeground(Color.BLACK);
+        idade.setOpaque(true);
 
         //campo CPF
         GhostText cpf = new GhostText("Digite seu CPF com pontos");
@@ -55,7 +59,9 @@ public class Screen2 extends JFrame {
         cpf.setMaximumSize(new Dimension(220, 40));
         cpf.setAlignmentX(Component.CENTER_ALIGNMENT);
         cpf.setBorder(BorderFactory.createTitledBorder("CPF"));
-        cpf.setBackground(Color.decode("#E0BBE4"));
+        cpf.setBackground(Color.WHITE);
+        cpf.setForeground(Color.BLACK);
+        cpf.setOpaque(true);
 
         //campo email
         GhostText email = new GhostText("seuemail@gmail.com");
@@ -63,7 +69,10 @@ public class Screen2 extends JFrame {
         email.setMaximumSize(new Dimension(220, 40));
         email.setAlignmentX(Component.CENTER_ALIGNMENT);
         email.setBorder(BorderFactory.createTitledBorder("E-mail"));
-        email.setBackground(Color.decode("#E0BBE4"));
+        email.setBackground(Color.WHITE);
+        email.setForeground(Color.BLACK);
+        email.setOpaque(true);
+
 
 
         // Campo senha
@@ -72,37 +81,64 @@ public class Screen2 extends JFrame {
         senha.setMaximumSize(new Dimension(220, 40));
         senha.setAlignmentX(Component.CENTER_ALIGNMENT);
         senha.setBorder(BorderFactory.createTitledBorder("Senha"));
-        senha.setBackground(Color.decode("#E0BBE4"));
+        senha.setBackground(Color.WHITE);
+        senha.setForeground(Color.BLACK);
+        senha.setEchoChar('*');
 
 
         // BotÃ£o login
 
         JButton registerButton = new JButton("Cadastrar");
-        registerButton.setMaximumSize(new Dimension(90, 50));
+        registerButton.setMaximumSize(new Dimension(120, 40));
         registerButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        registerButton.setBounds(100, 100, 200, 200);
+        registerButton.setBackground(new Color(100, 160, 220));
+        registerButton.setForeground(Color.BLACK);
+        registerButton.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
+        registerButton.setFocusPainted(false);
+
+        registerButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                registerButton.setBackground(new Color(120, 180, 240));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                registerButton.setBackground(new Color(100, 160, 220));
+            }
+        });
+
 
         JButton loginButton = new JButton("Login");
-        loginButton.setMaximumSize(new Dimension(80, 40));
+        loginButton.setMaximumSize(new Dimension(100, 40));
         loginButton.setAlignmentX(Component.CENTER_ALIGNMENT);
-        loginButton.setBounds(100, 150, 20, 20);
+        loginButton.setBackground(new Color(100, 160, 220));
+        loginButton.setForeground(Color.BLACK);
+        loginButton.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
+        loginButton.setFocusPainted(false);
+
+        loginButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                loginButton.setBackground(new Color(120, 180, 240));
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                loginButton.setBackground(new Color(100, 160, 220));
+            }
+        });
 
 
+        add(jPanel, BorderLayout.CENTER);
         add(jPanel, BorderLayout.CENTER);
         jPanel.add(Box.createVerticalStrut(20));
         jPanel.add(nome);
         jPanel.add(Box.createVerticalStrut(10));
         jPanel.add(idade);
-        jPanel.add(Box.createVerticalStrut(15));
+        jPanel.add(Box.createVerticalStrut(10));
         jPanel.add(cpf);
-        jPanel.add(Box.createVerticalStrut(25));
+        jPanel.add(Box.createVerticalStrut(10));
         jPanel.add(email);
-        jPanel.add(Box.createVerticalStrut(30));
+        jPanel.add(Box.createVerticalStrut(10));
         jPanel.add(senha);
-
-        jPanel.add(Box.createRigidArea(new Dimension(0, 20)));
+        jPanel.add(Box.createVerticalStrut(20));
         jPanel.add(registerButton);
-        jPanel.add(Box.createRigidArea(new Dimension(0, 10)));
+        jPanel.add(Box.createVerticalStrut(10));
         jPanel.add(loginButton);
 
         pack();
