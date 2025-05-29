@@ -23,7 +23,7 @@ public class BancoGUI extends JFrame {
         user();
 
         JLabel banco = new JLabel("Ola, " + nome);
-        banco.setFont(new Font("Arial", Font.BOLD, 32));
+        banco.setFont(new Font("Arial", Font.BOLD, 20));
         banco.setForeground(Color.BLACK);
         banco.setBounds(150, 20, 250, 30);
         add(banco);
@@ -36,6 +36,13 @@ public class BancoGUI extends JFrame {
 
         atualizarSaldo();
 
+        // label de extrato
+        JLabel jdados = new JLabel("EXTRATO DE CONTA");
+        jdados.setFont(new Font("Arial Black", Font.PLAIN, 12));
+        jdados.setForeground(new Color(0, 0, 0));
+        jdados.setBounds(150, 90, 200, 25);
+        add(jdados);
+
         JPanel lateral = new JPanel();
         lateral.setBackground(new Color(70, 130, 180));
         lateral.setPreferredSize(new Dimension(120, getHeight()));
@@ -43,9 +50,9 @@ public class BancoGUI extends JFrame {
         lateral.setBounds(0, 0, 120, 450);
         add(lateral);
 
-        JButton btnMenu = new JButton("Menu");
+        JButton btnMenu = new JButton("MENU");
         JButton btnTransferir = new JButton("TRANSFERIR");
-        JButton btnExtrato = new JButton("EXTRATO");
+        JButton btnExtrato = new JButton("DEPOSITAR");
         JButton btnSair = new JButton("SAIR");
 
         botaoLateral(btnTransferir);

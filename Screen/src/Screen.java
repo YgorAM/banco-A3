@@ -140,6 +140,7 @@ public class Screen extends JFrame {
                 } else {
                     JOptionPane.showMessageDialog(this, "Nome ou senha incorretos.");
                     new Screen();
+                    dispose();
                 }
             } catch (SQLException ex) {
                 ex.printStackTrace();
