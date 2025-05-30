@@ -421,6 +421,24 @@ public class transferir extends JFrame {
             JOptionPane.showMessageDialog(this, "Erro ao registrar a transacao.", "Erro",
                     JOptionPane.ERROR_MESSAGE);
         }
+
+
+        try (Connection conn5 = Conexao.conectar()) {
+            String sql = "INSERT INTO movimentacoes (cpf_remetente, tipo, valor, descricao) VALUES (?, ?, ?, ?)";
+
+            PreparedStatement insertStmt = conn5.prepareStatement(sql);
+            insertStmt.setString(1, cpfD);
+            insertStmt.setString(2, "Recebimento");
+            insertStmt.setDouble(3, valorD);
+            insertStmt.setString(4, "Recebido de " + Sessao.getUsuarioLogado().getCpf());
+
+            insertStmt.executeUpdate();
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Erro ao registrar a transacao do destinatario.", "Erro",
+                    JOptionPane.ERROR_MESSAGE);
+            
+        } 
     }
 
 }

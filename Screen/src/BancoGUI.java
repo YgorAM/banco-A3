@@ -1,34 +1,38 @@
 import javax.swing.*;
 import javax.swing.border.LineBorder;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.ActionEvent;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
+import java.sql.*;
+import java.text.SimpleDateFormat;
 
 public class BancoGUI extends JFrame {
-    String nome;
-
+    private String nome;
     private JLabel jsaldo;
+    private JTable tabelaExtrato;
+    private DefaultTableModel modeloExtrato;
 
     public BancoGUI() {
         // Configurações da janela
         setTitle("Banco - Tela Inicial");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
-        setSize(500, 450);
+        setSize(900, 600);
         setLayout(null);
         getContentPane().setBackground(Color.WHITE);
 
+        // Obter informações do usuário
         user();
-        // label de nome do usuário
+        
+        // Label de nome do usuário
         JLabel banco = new JLabel("Ola, " + nome);
         banco.setFont(new Font("Arial", Font.BOLD, 20));
         banco.setForeground(Color.BLACK);
         banco.setBounds(150, 20, 250, 30);
         add(banco);
 
-        // label de saldo
+        // Label de saldo
         jsaldo = new JLabel("Saldo: R$ ");
         jsaldo.setFont(new Font("Arial", Font.PLAIN, 20));
         jsaldo.setForeground(new Color(0, 100, 0));
@@ -38,48 +42,53 @@ public class BancoGUI extends JFrame {
         // Atualiza o saldo do usuário
         atualizarSaldo();
 
-        // label de extrato
+        // Label de extrato
         JLabel jdados = new JLabel("EXTRATO DE CONTA");
         jdados.setFont(new Font("Arial Black", Font.PLAIN, 12));
         jdados.setForeground(new Color(0, 0, 0));
         jdados.setBounds(150, 90, 200, 25);
         add(jdados);
 
-        // painel lateral
+        // Criar tabela de extrato
+        criarTabelaExtrato();
+        
+        // Painel lateral
         JPanel lateral = new JPanel();
         lateral.setBackground(new Color(70, 130, 180));
         lateral.setPreferredSize(new Dimension(120, getHeight()));
         lateral.setLayout(new BoxLayout(lateral, BoxLayout.Y_AXIS));
-        lateral.setBounds(0, 0, 120, 450);
+        lateral.setBounds(0, 0, 120, 600);
         add(lateral);
 
-        // Nomes dos botões laterais
+        // Botões laterais
         JButton btnMenu = new JButton("MENU");
         JButton btnTransferir = new JButton("TRANSFERIR");
-        JButton btnExtrato = new JButton("DEPOSITAR");
+        JButton btnDepositar = new JButton("DEPOSITAR");
         JButton btnSair = new JButton("SAIR");
 
+        // Configurar botões
         botaoLateral(btnTransferir);
-        botaoLateral(btnExtrato);
+        botaoLateral(btnDepositar);
         botaoLateral(btnSair);
         botaoLateral(btnMenu);
 
+        // Adicionar botões ao painel lateral
         lateral.add(Box.createVerticalStrut(20));
         lateral.add(btnMenu);
         lateral.add(Box.createVerticalStrut(30));
         lateral.add(btnTransferir);
         lateral.add(Box.createVerticalStrut(10));
-        lateral.add(btnExtrato);
+        lateral.add(btnDepositar);
         lateral.add(Box.createVerticalStrut(100));
         lateral.add(btnSair);
 
-        // ação do botão Menu
+        // Ação do botão Menu
         btnMenu.addActionListener((ActionEvent e) -> {
             new BancoGUI();
             dispose();
         });
 
-        // Efeito para mudar a cor do botão ao passar o mouse
+        // Efeito hover para botão Menu
         btnMenu.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnMenu.setBackground(new Color(120, 180, 240));
@@ -90,13 +99,13 @@ public class BancoGUI extends JFrame {
             }
         });
 
-        // ação do botão Transferir
+        // Ação do botão Transferir
         btnTransferir.addActionListener((ActionEvent e) -> {
             new transferir();
             dispose();
         });
 
-        // Efeito para mudar a cor do botão ao passar o mouse
+        // Efeito hover para botão Transferir
         btnTransferir.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnTransferir.setBackground(new Color(120, 180, 240));
@@ -107,33 +116,34 @@ public class BancoGUI extends JFrame {
             }
         });
 
-        // ação do botão Extrato
-        btnExtrato.addActionListener((ActionEvent e) -> {
+        // Ação do botão Depositar
+        btnDepositar.addActionListener((ActionEvent e) -> {
             new depositar();
             dispose();
         });
-        // Efeito para mudar a cor do botão ao passar o mouse
-        btnExtrato.addMouseListener(new java.awt.event.MouseAdapter() {
+        
+        // Efeito hover para botão Depositar
+        btnDepositar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                btnExtrato.setBackground(new Color(120, 180, 240));
+                btnDepositar.setBackground(new Color(120, 180, 240));
             }
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                btnExtrato.setBackground(new Color(70, 130, 180));
+                btnDepositar.setBackground(new Color(70, 130, 180));
             }
         });
 
-        // ação do botão Sair
+        // Ação do botão Sair
         btnSair.addActionListener(e -> {
             int resposta = JOptionPane.showConfirmDialog(this, "Deseja realmente sair?", "Aprovar",
                     JOptionPane.YES_NO_OPTION);
             if (resposta == JOptionPane.YES_OPTION) {
-                // Se o usuário confirmar, fecha a janela e abre a tela inicial
-                dispose(); // Fecha a janela
-                new Screen(); // Volta para a tela de login
+                dispose();
+                new Screen();
             }
         });
-        // Efeito para mudar a cor do botão ao passar o mouse
+        
+        // Efeito hover para botão Sair
         btnSair.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnSair.setBackground(new Color(120, 180, 240));
@@ -148,6 +158,117 @@ public class BancoGUI extends JFrame {
         setVisible(true);
     }
 
+    private void criarTabelaExtrato() {
+        // Modelo da tabela
+        modeloExtrato = new DefaultTableModel() {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+        
+        modeloExtrato.addColumn("Data/Hora");
+        modeloExtrato.addColumn("Tipo");
+        modeloExtrato.addColumn("Valor");
+        modeloExtrato.addColumn("Descricao");
+
+        // Tabela
+        tabelaExtrato = new JTable(modeloExtrato);
+        tabelaExtrato.setFont(new Font("Arial", Font.PLAIN, 12));
+        tabelaExtrato.setRowHeight(25);
+        
+        // Definir largura das colunas
+        tabelaExtrato.getColumnModel().getColumn(0).setPreferredWidth(150);
+        tabelaExtrato.getColumnModel().getColumn(1).setPreferredWidth(100);
+        tabelaExtrato.getColumnModel().getColumn(2).setPreferredWidth(100);
+        tabelaExtrato.getColumnModel().getColumn(3).setPreferredWidth(300);
+        
+        // Centralizar conteúdo das colunas
+        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
+        tabelaExtrato.getColumnModel().getColumn(1).setCellRenderer(centerRenderer);
+        tabelaExtrato.getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
+
+        // Configurar renderizador para cores
+        tabelaExtrato.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
+                
+                if (column == 2) { // Coluna de valor
+                    String tipo = (String) table.getModel().getValueAt(row, 1);
+                    if (tipo.equalsIgnoreCase("deposito")) {
+                        c.setForeground(new Color(0, 100, 0)); // Verde para depósitos
+                    } else {
+                        c.setForeground(Color.RED); // Vermelho para transferências
+                    }
+                    c.setFont(c.getFont().deriveFont(Font.BOLD));
+                } else {
+                    c.setForeground(Color.BLACK);
+                }
+                return c;
+            }
+        });
+
+        // ScrollPane para a tabela
+        JScrollPane scrollPane = new JScrollPane(tabelaExtrato);
+        scrollPane.setBounds(150, 120, 700, 400);
+        add(scrollPane);
+
+        // Carregar dados do extrato
+        carregarExtrato();
+    }
+
+    private void carregarExtrato() {
+        Usuario usuario = Sessao.getUsuarioLogado();
+        if (usuario != null) {
+            String cpf = usuario.getCpf();
+
+            try (Connection conn = Conexao.conectar()) {
+                // Consulta para obter todas as movimentações do usuário
+                String sql = "SELECT data, tipo, valor, descricao FROM movimentacoes WHERE cpf_remetente = ? ORDER BY data DESC";
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                stmt.setString(1, cpf);
+                
+                ResultSet rs = stmt.executeQuery();
+
+                // Limpar tabela
+                modeloExtrato.setRowCount(0);
+
+                // Formato para data
+                SimpleDateFormat formatoData = new SimpleDateFormat("dd/MM/yyyy HH:mm");
+
+                // Preencher tabela
+                while (rs.next()) {
+                    Timestamp dataHora = rs.getTimestamp("data");
+                    String tipo = rs.getString("tipo");
+                    double valor = rs.getDouble("valor");
+                    String descricao = rs.getString("descricao");
+                    
+                    // Corrigir encoding se necessário
+                    tipo = tipo.replace("TransferA*ncia", "Transferencia");
+                    tipo = tipo.replace("TransferÃªncia", "Transferencia");
+                    
+                    modeloExtrato.addRow(new Object[]{
+                        formatoData.format(dataHora),
+                        tipo,
+                        String.format("R$ %,.2f", valor),
+                        descricao
+                    });
+                }
+
+                rs.close();
+                stmt.close();
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(this, "Erro ao carregar extrato: " + e.getMessage(), 
+                    "Erro", JOptionPane.ERROR_MESSAGE);
+                e.printStackTrace();
+            }
+        }
+    }
+
+    // metodo para estilizar os botões laterais
     private void botaoLateral(JButton botao) {
         botao.setBackground(new Color(70, 130, 180));
         botao.setForeground(Color.BLACK);
@@ -163,26 +284,22 @@ public class BancoGUI extends JFrame {
         SwingUtilities.invokeLater(() -> new BancoGUI());
     }
 
-    public void user() {
+    private void user() {
         Usuario usuario = Sessao.getUsuarioLogado();
         if (usuario != null) {
             String cpf = usuario.getCpf();
 
-            try {
-                Connection conn = Conexao.conectar(); // Aqui usa seu método já existente Para conectar ao banco
-                PreparedStatement stmt = conn
-                        .prepareStatement("SELECT nomeCompleto FROM clientes WHERE cpfCompleto = ?");
+            try (Connection conn = Conexao.conectar()) {
+                PreparedStatement stmt = conn.prepareStatement("SELECT nomeCompleto FROM clientes WHERE cpfCompleto = ?");
                 stmt.setString(1, cpf);
                 ResultSet rs = stmt.executeQuery();
 
                 if (rs.next()) {
                     nome = rs.getString("nomeCompleto");
-
                 }
 
                 rs.close();
                 stmt.close();
-                conn.close();
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -194,8 +311,7 @@ public class BancoGUI extends JFrame {
         if (usuario != null) {
             String cpf = usuario.getCpf();
 
-            try {
-                Connection conn = Conexao.conectar(); // Aqui usa seu método já existente Para conectar ao banco
+            try (Connection conn = Conexao.conectar()) {
                 PreparedStatement stmt = conn.prepareStatement("SELECT saldo FROM contas WHERE cpfCompleto = ?");
                 stmt.setString(1, cpf);
                 ResultSet rs = stmt.executeQuery();
@@ -208,11 +324,9 @@ public class BancoGUI extends JFrame {
 
                 rs.close();
                 stmt.close();
-                conn.close();
             } catch (Exception e) {
                 e.printStackTrace();
             }
         }
     }
-
 }
