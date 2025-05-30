@@ -183,9 +183,8 @@ public class Screen2 extends JFrame {
                     stmt.setString(6, numeroConta);
                     stmt.executeUpdate();
 
-                    JOptionPane.showMessageDialog(Screen2.this, "Usuario cadastrado com sucesso");
-                    new Screen();
-                    dispose();
+                    
+                    
                 } catch (SQLException ex) {
                     ex.printStackTrace();
                     JOptionPane.showMessageDialog(Screen2.this, "Erro ao cadastrar no banco de dados.");
@@ -193,7 +192,25 @@ public class Screen2 extends JFrame {
             } catch (ParseException ex) {
                 JOptionPane.showMessageDialog(Screen2.this, "Data invalida, Use o formato DD/MM/AAAA.", "Erro", JOptionPane.ERROR_MESSAGE);
             }
+
+            try (Connection conn2 = Conexao.conectar()) {
+                    String sql = "INSERT INTO contas (cpfCompleto) VALUES (?)";
+                    PreparedStatement stmt = conn2.prepareStatement(sql);
+                    
+                    stmt.setString(1, cpfCompleto);
+                    stmt.executeUpdate();
+                    
+
+                    JOptionPane.showMessageDialog(Screen2.this, "Usuario cadastrado com sucesso");
+                    new Screen();
+                    dispose();
+                } catch (SQLException ex) {
+                    ex.printStackTrace();
+                    JOptionPane.showMessageDialog(Screen2.this, "Erro ao cadastrar no banco de dados.");
+                }
         }
+
+        
     });
 
         // Ação do botão login

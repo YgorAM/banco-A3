@@ -12,7 +12,7 @@ public class BancoGUI extends JFrame {
     private JLabel jsaldo;
 
     public BancoGUI() {
-
+        // Configurações da janela
         setTitle("Banco - Tela Inicial");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
@@ -21,19 +21,21 @@ public class BancoGUI extends JFrame {
         getContentPane().setBackground(Color.WHITE);
 
         user();
-
+        // label de nome do usuário
         JLabel banco = new JLabel("Ola, " + nome);
         banco.setFont(new Font("Arial", Font.BOLD, 20));
         banco.setForeground(Color.BLACK);
         banco.setBounds(150, 20, 250, 30);
         add(banco);
 
+        // label de saldo
         jsaldo = new JLabel("Saldo: R$ ");
         jsaldo.setFont(new Font("Arial", Font.PLAIN, 20));
         jsaldo.setForeground(new Color(0, 100, 0));
-        jsaldo.setBounds(150, 60, 200, 25);
+        jsaldo.setBounds(150, 60, 250, 25);
         add(jsaldo);
 
+        // Atualiza o saldo do usuário
         atualizarSaldo();
 
         // label de extrato
@@ -43,6 +45,7 @@ public class BancoGUI extends JFrame {
         jdados.setBounds(150, 90, 200, 25);
         add(jdados);
 
+        // painel lateral
         JPanel lateral = new JPanel();
         lateral.setBackground(new Color(70, 130, 180));
         lateral.setPreferredSize(new Dimension(120, getHeight()));
@@ -50,6 +53,7 @@ public class BancoGUI extends JFrame {
         lateral.setBounds(0, 0, 120, 450);
         add(lateral);
 
+        // Nomes dos botões laterais
         JButton btnMenu = new JButton("MENU");
         JButton btnTransferir = new JButton("TRANSFERIR");
         JButton btnExtrato = new JButton("DEPOSITAR");
@@ -69,45 +73,51 @@ public class BancoGUI extends JFrame {
         lateral.add(Box.createVerticalStrut(100));
         lateral.add(btnSair);
 
+        // ação do botão Menu
         btnMenu.addActionListener((ActionEvent e) -> {
             new BancoGUI();
             dispose();
         });
 
-       btnMenu.addMouseListener(new java.awt.event.MouseAdapter() {
+        // Efeito para mudar a cor do botão ao passar o mouse
+        btnMenu.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnMenu.setBackground(new Color(120, 180, 240));
             }
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
-               btnMenu.setBackground(new Color(70, 130, 180));
+                btnMenu.setBackground(new Color(70, 130, 180));
             }
         });
 
+        // ação do botão Transferir
         btnTransferir.addActionListener((ActionEvent e) -> {
             new transferir();
             dispose();
         });
 
+        // Efeito para mudar a cor do botão ao passar o mouse
         btnTransferir.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnTransferir.setBackground(new Color(120, 180, 240));
             }
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 btnTransferir.setBackground(new Color(70, 130, 180));
             }
         });
 
-        
-
+        // ação do botão Extrato
         btnExtrato.addActionListener((ActionEvent e) -> {
-            new Extrato();
+            new depositar();
             dispose();
         });
-
+        // Efeito para mudar a cor do botão ao passar o mouse
         btnExtrato.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnExtrato.setBackground(new Color(120, 180, 240));
             }
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 btnExtrato.setBackground(new Color(70, 130, 180));
             }
@@ -118,14 +128,17 @@ public class BancoGUI extends JFrame {
             int resposta = JOptionPane.showConfirmDialog(this, "Deseja realmente sair?", "Aprovar",
                     JOptionPane.YES_NO_OPTION);
             if (resposta == JOptionPane.YES_OPTION) {
+                // Se o usuário confirmar, fecha a janela e abre a tela inicial
                 dispose(); // Fecha a janela
+                new Screen(); // Volta para a tela de login
             }
         });
-
+        // Efeito para mudar a cor do botão ao passar o mouse
         btnSair.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 btnSair.setBackground(new Color(120, 180, 240));
             }
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 btnSair.setBackground(new Color(70, 130, 180));
             }

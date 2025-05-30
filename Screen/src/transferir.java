@@ -8,7 +8,8 @@ import java.sql.ResultSet;
 import javax.swing.border.LineBorder;
 
 public class transferir extends JFrame {
-
+// Variáveis para armazenar o saldo e os dados do usuário
+    // JLabel para exibir o saldo do usuário logado
     private JLabel jsaldo;
     double dinheiro;
     String cpfD;
@@ -16,6 +17,7 @@ public class transferir extends JFrame {
 
     public transferir() {
 
+        // Configurações da janela
         setTitle("Banco - Tela de Transferencia");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setResizable(false);
@@ -34,7 +36,7 @@ public class transferir extends JFrame {
         jsaldo = new JLabel("Saldo: R$ ");
         jsaldo.setFont(new Font("Arial", Font.PLAIN, 20));
         jsaldo.setForeground(new Color(0, 100, 0));
-        jsaldo.setBounds(150, 60, 200, 25);
+        jsaldo.setBounds(150, 60, 250, 25);
         add(jsaldo);
 
         // Atualiza o saldo do usuário logado
@@ -48,7 +50,7 @@ public class transferir extends JFrame {
         add(jdados);
 
         // Label CPF do destinatário
-        JLabel cpfLabel = new JLabel("CPF do destinatário:");
+        JLabel cpfLabel = new JLabel("CPF do destinatario:");
         cpfLabel.setBounds(150, 130, 150, 25);
         add(cpfLabel);
 
@@ -67,47 +69,86 @@ public class transferir extends JFrame {
         valorField.setBounds(150, 230, 200, 25);
         add(valorField);
 
-        // Botão Transferir
-        JButton btnEnviar = new JButton("Transferir");
-        btnEnviar.setBounds(150, 290, 200, 30);
-        btnEnviar.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btnEnviar.setBackground(new Color(100, 160, 220));
-        btnEnviar.setForeground(Color.BLACK);
-        btnEnviar.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
-        btnEnviar.setFocusPainted(false);
-        add(btnEnviar);
+        JButton btnConfirmar = new JButton("CONFIRMAR");
+        btnConfirmar.setBounds(150, 270, 130, 35);
+        btnConfirmar.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btnConfirmar.setBackground(new Color(100, 160, 220));
+        btnConfirmar.setForeground(Color.BLACK);
+        btnConfirmar.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
+        btnConfirmar.setFocusPainted(false);
+        add(btnConfirmar);
 
-        // Ação do botão Transferir
-        btnEnviar.addActionListener((ActionEvent e) -> {
+        JButton btnCancelar = new JButton("CANCELAR");
+        btnCancelar.setBounds(290, 270, 130, 35);
+        btnCancelar.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btnCancelar.setBackground(new Color(100, 160, 220));
+        btnCancelar.setForeground(Color.BLACK);
+        btnCancelar.setBorder(BorderFactory.createLineBorder(new Color(50, 50, 50), 1));
+        btnCancelar.setFocusPainted(false);
+        add(btnCancelar);
+
+        // Ação do botão Confirmar
+        btnConfirmar.addActionListener((ActionEvent e) -> {
+
+
+            String senha;
+            String input = JOptionPane.showInputDialog("Digite sua senha:");
+
+            try (Connection conn = Conexao.conectar()) {
+                // Verifica se a senha está correta
+                String sql = "SELECT senhaCompleta FROM clientes WHERE cpfCompleto = ?";
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                stmt.setString(1, Sessao.getUsuarioLogado().getCpf());
+                ResultSet rs = stmt.executeQuery();
+
+                if (rs.next()) {
+                    senha = rs.getString("senhaCompleta");
+                    if (!senha.equals(input)) {
+                        JOptionPane.showMessageDialog(this, "Senha incorreta.", "Erro", JOptionPane.ERROR_MESSAGE);
+                        return;
+                    }
+                } else {
+                    JOptionPane.showMessageDialog(this, "Usuário não encontrado.", "Erro", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(this, "Erro ao verificar a senha.", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             // Verifica se os campos estão preenchidos
             String cpfDestinatario = cpfField.getText();
             String valorStr = valorField.getText();
 
             double valor1 = Double.parseDouble(valorStr);
 
+            // Se o valor for menor ou igual a zero, exibe mensagem de erro
             if (valor1 <= 0) {
-                // Se o valor for menor ou igual a zero, exibe mensagem de erro
+
                 JOptionPane.showMessageDialog(this, "O valor deve ser maior que zero.", "Erro",
                         JOptionPane.ERROR_MESSAGE);
                 return;
-            } // Verifica se o valor é negativo
+            }
 
             // Verifica se o valor é maior que o saldo disponível
-
             if (valor1 > dinheiro) {
-                // Se o valor for maior que o saldo, exibe mensagem de erro
+
                 JOptionPane.showMessageDialog(this, "Saldo insuficiente para realizar a transferência.", "Erro",
                         JOptionPane.ERROR_MESSAGE);
                 return;
             }
 
+            // Verifica se o CPF do destinatário é válido
             if (cpfDestinatario.length() != 11) {
                 JOptionPane.showMessageDialog(this, "CPF inválido. Deve conter 11 dígitos.", "Erro",
                         JOptionPane.ERROR_MESSAGE);
                 new transferir();
                 dispose();
                 return;
-            } else if (cpfDestinatario.isEmpty() || valorStr.isEmpty()) {
+            } 
+            // Verifica se os campos estão vazios
+            else if (cpfDestinatario.isEmpty() || valorStr.isEmpty()) {
                 JOptionPane.showMessageDialog(this, "Por favor, preencha todos os campos.", "Erro",
                         JOptionPane.ERROR_MESSAGE);
                 new transferir();
@@ -115,6 +156,7 @@ public class transferir extends JFrame {
                 return;
             }
 
+            // busca o CPF do destinatário no banco de dados e realiza a transferência
             try {
                 double valor = Double.parseDouble(valorStr); // Converte valor para número
 
@@ -129,10 +171,9 @@ public class transferir extends JFrame {
                         double saldoDestinatario = rs.getDouble("saldo");
 
                         // lógica de transferência
-                        // atualizar o saldo do destinatário
-
                         saldoDestinatario += valor;
 
+                        // atualizar o saldo do destinatário
                         try (Connection conn2 = Conexao.conectar()) {
                             String updateSql = "UPDATE contas SET saldo = ? WHERE cpfCompleto = ?";
                             PreparedStatement updateStmt = conn2.prepareStatement(updateSql);
@@ -145,6 +186,7 @@ public class transferir extends JFrame {
                                     JOptionPane.ERROR_MESSAGE);
                             return;
                         }
+                        // Atualiza o saldo do usuário logado
                         try (Connection conn3 = Conexao.conectar()) {
                             String updateSql = "UPDATE contas SET saldo = saldo - ? WHERE cpfCompleto = ?";
                             PreparedStatement updateStmt = conn3.prepareStatement(updateSql);
@@ -158,17 +200,16 @@ public class transferir extends JFrame {
                             return;
                         }
 
+                        // Armazena os dados da transação para o extrato
                         cpfD = cpfDestinatario;
                         valorD = valor;
 
-                        extrato();
-                        atualizarSaldo(); // Atualiza o saldo do usuário logado
+                        extrato(); // Registra a transação no extrato
+                        atualizarSaldo(); // Atualiza o saldo do usuário logado na interface após a transferência
 
                         // Exibe mensagem de sucesso
                         JOptionPane.showMessageDialog(this,
                                 "Transacao ocorrida com sucesso");
-                    } else if (rootPaneCheckingEnabled) {
-
                     } else {
                         JOptionPane.showMessageDialog(this, "CPF não encontrado.", "Erro", JOptionPane.ERROR_MESSAGE);
                     }
@@ -177,6 +218,7 @@ public class transferir extends JFrame {
                     stmt.close();
                 }
 
+                // tratamento de erros
             } catch (NumberFormatException ex) {
                 JOptionPane.showMessageDialog(this, "Valor inválido. Digite um número.", "Erro",
                         JOptionPane.ERROR_MESSAGE);
@@ -187,14 +229,30 @@ public class transferir extends JFrame {
 
         });
 
+        btnCancelar.addActionListener(e -> {
+            valorField.setText("");
+            cpfField.setText("");
+        });
+
         // efeito mouse hover no botão Transferir
-        btnEnviar.addMouseListener(new java.awt.event.MouseAdapter() {
+        btnConfirmar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
-                btnEnviar.setBackground(new Color(120, 180, 240));
+                btnConfirmar.setBackground(new Color(120, 180, 240));
             }
 
             public void mouseExited(java.awt.event.MouseEvent evt) {
-                btnEnviar.setBackground(new Color(100, 160, 220));
+                btnConfirmar.setBackground(new Color(100, 160, 220));
+            }
+        });
+
+        // efeito mouse hover no botão Cancelar
+        btnCancelar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                btnCancelar.setBackground(new Color(120, 180, 240));
+            }
+
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                btnCancelar.setBackground(new Color(100, 160, 220));
             }
         });
 
@@ -260,7 +318,7 @@ public class transferir extends JFrame {
 
         // ação do botão Depositar
         btnDepositar.addActionListener((ActionEvent e) -> {
-            new Extrato();
+            new depositar();
             dispose();
         });
         // efeito mouse hover no botão Depositar
@@ -279,7 +337,9 @@ public class transferir extends JFrame {
             int resposta = JOptionPane.showConfirmDialog(this, "Deseja realmente sair?", "Aprovar",
                     JOptionPane.YES_NO_OPTION);
             if (resposta == JOptionPane.YES_OPTION) {
+                // Se o usuário confirmar, fecha a janela e abre a tela inicial
                 dispose(); // Fecha a janela
+                new Screen(); // Volta para a tela de login
             }
         });
         // efeito mouse hover no botão Sair
@@ -341,6 +401,7 @@ public class transferir extends JFrame {
         }
     }
 
+    // Método para registrar a transação no extrato
     public void extrato() {
         String tipo = "Transferencia";
         String descricao = "Transferencia para " + cpfD;
@@ -357,7 +418,7 @@ public class transferir extends JFrame {
             insertStmt.executeUpdate();
         } catch (Exception ex) {
             ex.printStackTrace();
-            JOptionPane.showMessageDialog(this, "Erro ao registrar a transação.", "Erro",
+            JOptionPane.showMessageDialog(this, "Erro ao registrar a transacao.", "Erro",
                     JOptionPane.ERROR_MESSAGE);
         }
     }
