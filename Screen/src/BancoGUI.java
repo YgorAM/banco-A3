@@ -24,7 +24,7 @@ public class BancoGUI extends JFrame {
 
         // Obter informações do usuário
         user();
-        
+
         // Label de nome do usuário
         JLabel banco = new JLabel("Ola, " + nome);
         banco.setFont(new Font("Arial", Font.BOLD, 20));
@@ -51,7 +51,7 @@ public class BancoGUI extends JFrame {
 
         // Criar tabela de extrato
         criarTabelaExtrato();
-        
+
         // Painel lateral
         JPanel lateral = new JPanel();
         lateral.setBackground(new Color(70, 130, 180));
@@ -121,7 +121,7 @@ public class BancoGUI extends JFrame {
             new depositar();
             dispose();
         });
-        
+
         // Efeito hover para botão Depositar
         btnDepositar.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -142,7 +142,7 @@ public class BancoGUI extends JFrame {
                 new Screen();
             }
         });
-        
+
         // Efeito hover para botão Sair
         btnSair.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
@@ -166,23 +166,23 @@ public class BancoGUI extends JFrame {
                 return false;
             }
         };
-        
+
         modeloExtrato.addColumn("Data/Hora");
         modeloExtrato.addColumn("Tipo");
-        modeloExtrato.addColumn("Valor");
-        modeloExtrato.addColumn("Descricao");
+        modeloExtrato.addColumn("Descricao"); // <- agora vem antes
+        modeloExtrato.addColumn("Valor"); // <- agora vem depois
 
         // Tabela
         tabelaExtrato = new JTable(modeloExtrato);
         tabelaExtrato.setFont(new Font("Arial", Font.PLAIN, 12));
         tabelaExtrato.setRowHeight(25);
-        
+
         // Definir largura das colunas
         tabelaExtrato.getColumnModel().getColumn(0).setPreferredWidth(150);
         tabelaExtrato.getColumnModel().getColumn(1).setPreferredWidth(100);
-        tabelaExtrato.getColumnModel().getColumn(2).setPreferredWidth(100);
-        tabelaExtrato.getColumnModel().getColumn(3).setPreferredWidth(300);
-        
+        tabelaExtrato.getColumnModel().getColumn(2).setPreferredWidth(300); // Descricao
+        tabelaExtrato.getColumnModel().getColumn(3).setPreferredWidth(100); // Valor
+
         // Centralizar conteúdo das colunas
         DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
         centerRenderer.setHorizontalAlignment(JLabel.CENTER);
@@ -195,8 +195,8 @@ public class BancoGUI extends JFrame {
             public Component getTableCellRendererComponent(JTable table, Object value,
                     boolean isSelected, boolean hasFocus, int row, int column) {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
-                
-                if (column == 2) { // Coluna de valor
+
+                if (column == 3) { // <- nova posição da coluna "Valor"
                     String tipo = (String) table.getModel().getValueAt(row, 1);
                     if (tipo.equalsIgnoreCase("deposito")) {
                         c.setForeground(new Color(0, 100, 0)); // Verde para depósitos
@@ -207,6 +207,7 @@ public class BancoGUI extends JFrame {
                 } else {
                     c.setForeground(Color.BLACK);
                 }
+
                 return c;
             }
         });
@@ -230,7 +231,7 @@ public class BancoGUI extends JFrame {
                 String sql = "SELECT data, tipo, valor, descricao FROM movimentacoes WHERE cpf_remetente = ? ORDER BY data DESC";
                 PreparedStatement stmt = conn.prepareStatement(sql);
                 stmt.setString(1, cpf);
-                
+
                 ResultSet rs = stmt.executeQuery();
 
                 // Limpar tabela
@@ -245,24 +246,25 @@ public class BancoGUI extends JFrame {
                     String tipo = rs.getString("tipo");
                     double valor = rs.getDouble("valor");
                     String descricao = rs.getString("descricao");
-                    
+
                     // Corrigir encoding se necessário
                     tipo = tipo.replace("TransferA*ncia", "Transferencia");
                     tipo = tipo.replace("TransferÃªncia", "Transferencia");
-                    
-                    modeloExtrato.addRow(new Object[]{
-                        formatoData.format(dataHora),
-                        tipo,
-                        String.format("R$ %,.2f", valor),
-                        descricao
+
+                    modeloExtrato.addRow(new Object[] {
+                            formatoData.format(dataHora),
+                            tipo,
+                            descricao, // agora aqui
+                            String.format("R$ %,.2f", valor) // agora depois
                     });
+
                 }
 
                 rs.close();
                 stmt.close();
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(this, "Erro ao carregar extrato: " + e.getMessage(), 
-                    "Erro", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(this, "Erro ao carregar extrato: " + e.getMessage(),
+                        "Erro", JOptionPane.ERROR_MESSAGE);
                 e.printStackTrace();
             }
         }
@@ -290,7 +292,8 @@ public class BancoGUI extends JFrame {
             String cpf = usuario.getCpf();
 
             try (Connection conn = Conexao.conectar()) {
-                PreparedStatement stmt = conn.prepareStatement("SELECT nomeCompleto FROM clientes WHERE cpfCompleto = ?");
+                PreparedStatement stmt = conn
+                        .prepareStatement("SELECT nomeCompleto FROM clientes WHERE cpfCompleto = ?");
                 stmt.setString(1, cpf);
                 ResultSet rs = stmt.executeQuery();
 

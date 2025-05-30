@@ -154,6 +154,13 @@ public class transferir extends JFrame {
                 new transferir();
                 dispose();
                 return;
+            } else if (cpfDestinatario.equals(Sessao.getUsuarioLogado().getCpf())) {
+                // Verifica se o CPF do destinatário é o mesmo do usuário logado
+                JOptionPane.showMessageDialog(this, "Voce nao pode transferir para si mesmo.", "Erro",
+                        JOptionPane.ERROR_MESSAGE);
+                new transferir();
+                dispose();
+                return;
             }
 
             // busca o CPF do destinatário no banco de dados e realiza a transferência
@@ -206,6 +213,10 @@ public class transferir extends JFrame {
 
                         extrato(); // Registra a transação no extrato
                         atualizarSaldo(); // Atualiza o saldo do usuário logado na interface após a transferência
+
+                        // Limpa os campos de entrada
+                        valorField.setText("");
+                        cpfField.setText("");
 
                         // Exibe mensagem de sucesso
                         JOptionPane.showMessageDialog(this,
@@ -404,7 +415,7 @@ public class transferir extends JFrame {
     // Método para registrar a transação no extrato
     public void extrato() {
         String tipo = "Transferencia";
-        String descricao = "Transferencia para " + cpfD;
+        String descricao = "Enviado para " + cpfD;
 
         try (Connection conn4 = Conexao.conectar()) {
             String sql = "INSERT INTO movimentacoes (cpf_remetente, tipo, valor, descricao) VALUES (?, ?, ?, ?)";

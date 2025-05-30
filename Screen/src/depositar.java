@@ -301,7 +301,7 @@ public class depositar extends JFrame {
     // Método para registrar a transação no extrato
     public void extrato() {
         String tipo = "deposito";
-        String descricao = "deposito recebido via " + metodo ; ;
+        String descricao = "Recebido via " + metodo ; ;
 
         try (Connection conn4 = Conexao.conectar()) {
             String sql = "INSERT INTO movimentacoes (cpf_remetente, tipo, valor, descricao) VALUES (?, ?, ?, ?)";

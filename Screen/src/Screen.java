@@ -11,6 +11,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Screen extends JFrame {
+    private String senha;
 
     public Screen() {
         setTitle("Login");
@@ -51,12 +52,12 @@ public class Screen extends JFrame {
         password.setAlignmentX(Component.CENTER_ALIGNMENT);
         password.setBorder(BorderFactory.createTitledBorder("Senha"));
         password.setBackground(Color.WHITE);
-        password.setForeground(Color.BLACK); 
+        password.setForeground(Color.BLACK);
 
         JCheckBox view = new JCheckBox("Mostrar senha");
         view.setAlignmentX(Component.CENTER_ALIGNMENT);
-        view.setBackground(Color.WHITE); 
-        view.setForeground(Color.BLACK); 
+        view.setBackground(Color.WHITE);
+        view.setForeground(Color.BLACK);
 
         // Botão login
         JButton loginButton = new JButton("Entrar");
@@ -71,6 +72,7 @@ public class Screen extends JFrame {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 loginButton.setBackground(new Color(120, 180, 240));
             }
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 loginButton.setBackground(new Color(100, 160, 220));
             }
@@ -87,6 +89,7 @@ public class Screen extends JFrame {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 registerButton.setBackground(new Color(120, 180, 240));
             }
+
             public void mouseExited(java.awt.event.MouseEvent evt) {
                 registerButton.setBackground(new Color(100, 160, 220));
             }
@@ -126,6 +129,15 @@ public class Screen extends JFrame {
                 PreparedStatement stmt = conn.prepareStatement(sql);
                 stmt.setString(1, cpfCompleto);
                 stmt.setString(2, senhaCompleta);
+
+                
+
+                senha = senhaCompleta; // Armazena a senha para uso posterior
+
+                if (!senha.equals(new String(password.getPassword()))) {
+                    JOptionPane.showMessageDialog(this, "Senha incorreta.", "Erro", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
 
                 ResultSet rs = stmt.executeQuery();
                 if (rs.next()) {
