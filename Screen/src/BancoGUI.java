@@ -169,8 +169,8 @@ public class BancoGUI extends JFrame {
 
         modeloExtrato.addColumn("Data/Hora");
         modeloExtrato.addColumn("Tipo");
-        modeloExtrato.addColumn("Descricao"); // <- agora vem antes
-        modeloExtrato.addColumn("Valor"); // <- agora vem depois
+        modeloExtrato.addColumn("Descricao"); 
+        modeloExtrato.addColumn("Valor"); 
 
         // Tabela
         tabelaExtrato = new JTable(modeloExtrato);
@@ -196,7 +196,7 @@ public class BancoGUI extends JFrame {
                     boolean isSelected, boolean hasFocus, int row, int column) {
                 Component c = super.getTableCellRendererComponent(table, value, isSelected, hasFocus, row, column);
 
-                if (column == 3) { // <- nova posição da coluna "Valor"
+                if (column == 3) {
                     String tipo = (String) table.getModel().getValueAt(row, 1);
                     if (tipo.equalsIgnoreCase("deposito")) {
                         c.setForeground(new Color(0, 100, 0)); // Verde para depósitos
@@ -254,8 +254,8 @@ public class BancoGUI extends JFrame {
                     modeloExtrato.addRow(new Object[] {
                             formatoData.format(dataHora),
                             tipo,
-                            descricao, // agora aqui
-                            String.format("R$ %,.2f", valor) // agora depois
+                            descricao,
+                            String.format("R$ %,.2f", valor) 
                     });
 
                 }

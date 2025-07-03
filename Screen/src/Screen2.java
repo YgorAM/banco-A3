@@ -162,6 +162,40 @@ public class Screen2 extends JFrame {
             String senhaCompleta = new String(senha.getPassword());
             String numeroConta = "C" + (100000 + new Random().nextInt(900000));
 
+
+            if(nomeCompleto.isEmpty()) {
+                JOptionPane.showMessageDialog(Screen2.this, "Por favor, preencha o campo NOME", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            if(dataNascimentoBr.isEmpty()) {
+                JOptionPane.showMessageDialog(Screen2.this, "Por favor, preencha o campo DATA DE NASCIMENTO", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if(cpfCompleto.isEmpty()) {
+                JOptionPane.showMessageDialog(Screen2.this, "Por favor, preencha o campo CPF", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if(emailCompleto.isEmpty()) {
+                JOptionPane.showMessageDialog(Screen2.this, "Por favor, preencha o campo E-MAIL", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if(senhaCompleta.isEmpty()) {
+                JOptionPane.showMessageDialog(Screen2.this, "Por favor, preencha o campo SENHA", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
+            // Verificar se o CPF é válido 
+            if (!cpfCompleto.matches("\\d{11}")) {
+                JOptionPane.showMessageDialog(Screen2.this, "CPF inválido. Deve conter 11 dígitos.", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            // Verificar se o e-mail é válido
+            if (!emailCompleto.matches("^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$")) {
+                JOptionPane.showMessageDialog(Screen2.this, "E-mail inválido.", "Erro", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             
             try {
                 // Converter data
