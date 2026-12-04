@@ -2,15 +2,15 @@
 
 Projeto acadêmico desenvolvido durante o início da graduação em Sistemas de Informação, com o objetivo de criar um sistema bancário simples utilizando Java e MySQL.
 
-A aplicação permite realizar operações bancárias básicas por meio de uma interface gráfica, como cadastro de usuários, consulta de saldo, depósitos e transferências.
+A aplicação permite realizar operações bancárias básicas por meio de uma interface gráfica, incluindo cadastro de usuários, consulta de saldo, depósitos e transferências entre contas.
 
 ## Funcionalidades
 
 - Cadastro de usuários;
-- Login e autenticação;
+- Login de usuários;
 - Consulta de saldo;
 - Realização de depósitos;
-- Transferência entre contas;
+- Transferências entre contas;
 - Registro de movimentações financeiras.
 
 ## Tecnologias utilizadas
@@ -27,21 +27,23 @@ O projeto utiliza o MySQL para armazenar as informações dos usuários, contas 
 
 O banco de dados possui três tabelas principais:
 
-- `clientes`: informações dos usuários cadastrados;
-- `contas`: dados das contas e seus respectivos saldos;
-- `movimentacoes`: registros das operações realizadas.
+- `clientes`: armazena as informações dos usuários cadastrados;
+- `contas`: armazena os dados das contas e seus respectivos saldos;
+- `movimentacoes`: registra as operações realizadas no sistema.
 
 ## Como executar
 
 1. Tenha o Java e o MySQL instalados.
-2. Crie o banco de dados utilizando o script SQL disponibilizado no projeto.
-3. Configure as informações de conexão com o banco no arquivo `config/database.properties`.
-4. Execute o arquivo `executar.bat` localizado na pasta `Screen`.
+2. Crie o banco de dados `database_banco` e as tabelas necessárias no MySQL.
+3. Crie o arquivo `config/database.properties` dentro da pasta `Screen`, configurando as informações locais de conexão com o banco de dados.
+4. Abra o terminal na pasta `Screen` e execute o comando `.\executar.bat`.
+
+**Observação:** o arquivo `database.properties` contém configurações locais e não é disponibilizado no repositório por segurança.
 
 ## Contexto acadêmico
 
 Este projeto foi desenvolvido em equipe como parte de uma atividade acadêmica da graduação em Sistemas de Informação.
 
-Durante o desenvolvimento, foram trabalhados conceitos fundamentais de programação, orientação a objetos, interfaces gráficas, manipulação de dados e integração com banco de dados.
+Durante o desenvolvimento, foram trabalhados conceitos fundamentais de programação, orientação a objetos, criação de interfaces gráficas, manipulação de dados e integração com banco de dados.
 
-O projeto representa uma experiência inicial de desenvolvimento de software e uma oportunidade de aplicar na prática os conhecimentos adquiridos durante a graduação.
+O projeto representa uma experiência inicial de desenvolvimento de software e uma oportunidade de aplicar, na prática, os conhecimentos adquiridos durante a graduação.
