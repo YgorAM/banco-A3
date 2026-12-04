@@ -1,18 +1,47 @@
-## Getting Started
+# Sistema Bancário
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+Projeto acadêmico desenvolvido durante o início da graduação em Sistemas de Informação, com o objetivo de criar um sistema bancário simples utilizando Java e MySQL.
 
-## Folder Structure
+A aplicação permite realizar operações bancárias básicas por meio de uma interface gráfica, como cadastro de usuários, consulta de saldo, depósitos e transferências.
 
-The workspace contains two folders by default, where:
+## Funcionalidades
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+- Cadastro de usuários;
+- Login e autenticação;
+- Consulta de saldo;
+- Realização de depósitos;
+- Transferência entre contas;
+- Registro de movimentações financeiras.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Tecnologias utilizadas
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+- **Java:** desenvolvimento da aplicação;
+- **Java Swing:** criação da interface gráfica;
+- **MySQL:** armazenamento dos dados;
+- **JDBC:** conexão e comunicação entre Java e MySQL;
+- **Git e GitHub:** controle de versão e gerenciamento do código.
 
-## Dependency Management
+## Banco de dados
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+O projeto utiliza o MySQL para armazenar as informações dos usuários, contas e movimentações financeiras.
+
+O banco de dados possui três tabelas principais:
+
+- `clientes`: informações dos usuários cadastrados;
+- `contas`: dados das contas e seus respectivos saldos;
+- `movimentacoes`: registros das operações realizadas.
+
+## Como executar
+
+1. Tenha o Java e o MySQL instalados.
+2. Crie o banco de dados utilizando o script SQL disponibilizado no projeto.
+3. Configure as informações de conexão com o banco no arquivo `config/database.properties`.
+4. Execute o arquivo `executar.bat` localizado na pasta `Screen`.
+
+## Contexto acadêmico
+
+Este projeto foi desenvolvido em equipe como parte de uma atividade acadêmica da graduação em Sistemas de Informação.
+
+Durante o desenvolvimento, foram trabalhados conceitos fundamentais de programação, orientação a objetos, interfaces gráficas, manipulação de dados e integração com banco de dados.
+
+O projeto representa uma experiência inicial de desenvolvimento de software e uma oportunidade de aplicar na prática os conhecimentos adquiridos durante a graduação.
